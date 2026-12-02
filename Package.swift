@@ -15,7 +15,11 @@ let package = Package(
         .library(
             name: "RFC 5234",
             targets: ["RFC 5234"]
-        )
+        ),
+        .library(
+            name: "RFC 7405",
+            targets: ["RFC 7405"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
@@ -46,6 +50,24 @@ let package = Package(
             name: "RFC 5234 Tests",
             dependencies: [
                 .target(name: "RFC 5234")
+            ]
+        ),
+        .target(
+            name: "RFC 7405",
+            dependencies: [
+                .product(name: "IETF RFC", package: "ietf-rfc"),
+                .target(name: "RFC 5234"),
+                .product(
+                    name: "Standard Library Extensions",
+                    package: "standard-library-extensions"
+                ),
+                .product(name: "ASCII", package: "ascii"),
+            ]
+        ),
+        .testTarget(
+            name: "RFC 7405 Tests",
+            dependencies: [
+                .target(name: "RFC 7405")
             ]
         ),
     ],
