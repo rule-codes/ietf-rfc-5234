@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 5234",
-            targets: ["RFC 5234"]
+            name: "IETF RFC 5234",
+            targets: ["IETF RFC 5234"]
         ),
         .library(
             name: "RFC 7405",
@@ -35,7 +35,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 5234",
+            name: "IETF RFC 5234",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(
@@ -47,16 +47,16 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 5234 Tests",
+            name: "IETF RFC 5234 Tests",
             dependencies: [
-                .target(name: "RFC 5234")
+                .target(name: "IETF RFC 5234")
             ]
         ),
         .target(
             name: "RFC 7405",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .target(name: "RFC 5234"),
+                .target(name: "IETF RFC 5234"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
@@ -67,6 +67,7 @@ let package = Package(
         .testTarget(
             name: "RFC 7405 Tests",
             dependencies: [
+                .target(name: "IETF RFC 5234"),
                 .target(name: "RFC 7405")
             ]
         ),

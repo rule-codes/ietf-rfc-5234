@@ -1,4 +1,4 @@
-@_spi(RFC_7405) import RFC_5234
+@_spi(RFC_7405) import IETF_RFC_5234
 import RFC_7405
 import Testing
 

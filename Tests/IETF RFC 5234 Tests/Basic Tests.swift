@@ -1,4 +1,4 @@
-import RFC_5234
+import IETF_RFC_5234
 import Testing
 
 enum `IETF.RFC.5234 Tests` {}
