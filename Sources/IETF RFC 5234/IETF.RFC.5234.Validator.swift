@@ -66,6 +66,7 @@ extension IETF.RFC.`5234`.Validator {
                 switch terminal.matcher {
                 case .string(let string, _):
                     length = string.utf8.count
+
                 case .byteValue, .byteRange:
                     length = 1
                 }
