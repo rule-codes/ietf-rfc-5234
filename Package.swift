@@ -68,7 +68,7 @@ let package = Package(
             name: "RFC 7405 Tests",
             dependencies: [
                 .target(name: "IETF RFC 5234"),
-                .target(name: "RFC 7405")
+                .target(name: "RFC 7405"),
             ]
         ),
     ],
