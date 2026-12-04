@@ -1,5 +1,5 @@
 @_spi(RFC_7405) import IETF_RFC_5234
-import RFC_7405
+import IETF_RFC_5234_Case_Sensitivity
 import Testing
 
 enum `IETF.RFC.7405 Tests` {}

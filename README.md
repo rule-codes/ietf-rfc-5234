@@ -1,6 +1,6 @@
 # ietf-rfc-5234
 
-Use this package when you need to check whether some bytes match a grammar written in ABNF, the notation RFCs use for their syntax. Build the grammar in Swift as `IETF.RFC.`5234`.Rule` values made of `IETF.RFC.`5234`.Element` cases, then check input with `IETF.RFC.`5234`.Validator.validate(_:against:in:)`. It does not read ABNF text and does not return a parse tree. The ABNF core rules such as `ALPHA` and `DIGIT` are in `IETF.RFC.`5234`.CoreRules`. For case-sensitive string literals, use swift-rfc-7405.
+Use this package when you need to check whether some bytes match a grammar written in ABNF, the notation RFCs use for their syntax. Build the grammar in Swift as `IETF.RFC.`5234`.Rule` values made of `IETF.RFC.`5234`.Element` cases, then check input with `IETF.RFC.`5234`.Validator.validate(_:against:in:)`. It does not read ABNF text and does not return a parse tree. The ABNF core rules such as `ALPHA` and `DIGIT` are in `IETF.RFC.`5234`.CoreRules`. For case-sensitive string literals (RFC 7405), use the product `IETF RFC 5234 Case Sensitivity` of this package.
 
 ## Laws
 

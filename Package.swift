@@ -17,8 +17,8 @@ let package = Package(
             targets: ["IETF RFC 5234"]
         ),
         .library(
-            name: "RFC 7405",
-            targets: ["RFC 7405"]
+            name: "IETF RFC 5234 Case Sensitivity",
+            targets: ["IETF RFC 5234 Case Sensitivity"]
         ),
     ],
     dependencies: [
@@ -53,7 +53,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 7405",
+            name: "IETF RFC 5234 Case Sensitivity",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .target(name: "IETF RFC 5234"),
@@ -65,10 +65,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 7405 Tests",
+            name: "IETF RFC 5234 Case Sensitivity Tests",
             dependencies: [
                 .target(name: "IETF RFC 5234"),
-                .target(name: "RFC 7405"),
+                .target(name: "IETF RFC 5234 Case Sensitivity"),
             ]
         ),
     ],
