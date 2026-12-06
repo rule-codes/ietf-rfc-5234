@@ -5,9 +5,6 @@ extension IETF.RFC.`5234`.Validator {
         case incompleteMatch(String, consumed: Int, total: Int)
         case unsupportedFeature(String)
     }
-
-    @available(*, deprecated, renamed: "Error")
-    public typealias ValidationError = IETF.RFC.`5234`.Validator.Error
 }
 
 extension IETF.RFC.`5234`.Validator.Error: CustomStringConvertible {
