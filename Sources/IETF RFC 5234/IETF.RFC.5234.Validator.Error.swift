@@ -1,6 +1,6 @@
 extension IETF.RFC.`5234`.Validator {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
         case doesNotMatch(String)
         case incompleteMatch(String, consumed: Int, total: Int)
         case unsupportedFeature(String)

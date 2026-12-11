@@ -2,8 +2,8 @@ import ASCII
 
 extension IETF.RFC.`5234` {
 
-    public struct Terminal: Hashable, Sendable, Codable {
-        let matcher: Matcher
+    @frozen public struct Terminal: Hashable, Sendable, Codable {
+        @usableFromInline let matcher: Matcher
     }
 }
 

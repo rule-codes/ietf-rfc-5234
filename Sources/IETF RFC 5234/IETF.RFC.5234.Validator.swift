@@ -1,6 +1,6 @@
 extension IETF.RFC.`5234` {
 
-    public enum Validator {}
+    @frozen public enum Validator {}
 }
 
 extension IETF.RFC.`5234`.Validator {
