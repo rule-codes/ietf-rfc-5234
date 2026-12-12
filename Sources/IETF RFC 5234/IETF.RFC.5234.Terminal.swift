@@ -27,27 +27,28 @@ extension IETF.RFC.`5234`.Terminal {
     }
 
     public func matches(_ bytes: [UInt8]) -> Bool {
+        matches(bytes[...])
+    }
+
+    func matches(_ bytes: ArraySlice<UInt8>) -> Bool {
         switch matcher {
         case .string(let string, let caseSensitive):
-            let stringBytes = Array(string.utf8)
-            guard bytes.count == stringBytes.count else { return false }
+            let expected = string.utf8
+            guard bytes.count == expected.count else { return false }
             guard !caseSensitive else {
-                return bytes == stringBytes
+                return bytes.elementsEqual(expected)
             }
-            return zip(bytes, stringBytes).allSatisfy { byte, expected in
-                let lower = ASCII.Case.Conversion.convert(ASCII.Code(byte), to: .lower)
-                let expectedLower = ASCII.Case.Conversion.convert(
-                    ASCII.Code(expected),
-                    to: .lower
-                )
-                return lower == expectedLower
+            return zip(bytes, expected).allSatisfy { byte, expected in
+                ASCII.Case.Conversion.convert(ASCII.Code(byte), to: .lower)
+                    == ASCII.Case.Conversion.convert(ASCII.Code(expected), to: .lower)
             }
 
         case .byteValue(let value):
-            return bytes.count == 1 && bytes[0] == value
+            return bytes.count == 1 && bytes.first == value
 
         case .byteRange(let lower, let upper):
-            return bytes.count == 1 && bytes[0] >= lower && bytes[0] <= upper
+            guard bytes.count == 1, let byte = bytes.first else { return false }
+            return byte >= lower && byte <= upper
         }
     }
 }

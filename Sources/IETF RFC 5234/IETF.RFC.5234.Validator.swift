@@ -18,9 +18,7 @@ extension IETF.RFC.`5234`.Validator {
         in grammar: [IETF.RFC.`5234`.Rule]
     ) throws(Error) {
         var rules: [String: IETF.RFC.`5234`.Rule] = [:]
-        for core in IETF.RFC.`5234`.CoreRules.all.values {
-            rules[core.name.lowercased()] = core
-        }
+        rules.reserveCapacity(grammar.count + 1)
         for defined in grammar {
             rules[defined.name.lowercased()] = defined
         }
@@ -45,6 +43,10 @@ extension IETF.RFC.`5234`.Validator {
 }
 
 extension IETF.RFC.`5234`.Validator {
+    fileprivate static let core: [String: IETF.RFC.`5234`.Rule] = Dictionary(
+        uniqueKeysWithValues: IETF.RFC.`5234`.CoreRules.all.values.map { ($0.name.lowercased(), $0) }
+    )
+
     fileprivate struct Expansion: Hashable {
         let name: String
         let offset: Int
@@ -74,7 +76,7 @@ extension IETF.RFC.`5234`.Validator.Matcher {
                 length = 1
             }
             guard offset + length <= bytes.count,
-                terminal.matches(Array(bytes[offset..<(offset + length)]))
+                terminal.matches(bytes[offset..<(offset + length)])
             else { return [] }
             return [offset + length]
 
@@ -125,7 +127,7 @@ extension IETF.RFC.`5234`.Validator.Matcher {
             return found
 
         case .ruleReference(let name):
-            guard let referenced = rules[name.lowercased()] else {
+            guard let referenced = rules[name.lowercased()] ?? IETF.RFC.`5234`.Validator.core[name.lowercased()] else {
                 throw .unsupportedFeature("Undefined rule '\(name)'")
             }
             let expansion = IETF.RFC.`5234`.Validator.Expansion(name: referenced.name.lowercased(), offset: offset)
