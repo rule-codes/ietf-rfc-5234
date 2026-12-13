@@ -21,16 +21,16 @@
         @Test
         func `Validator.validate(_:against:) keeps its working sets`() {
             Self.record("IETF.RFC.`5234`.Validator.validate(_:against:)", expected: 18) {
-                Benchmark.consume(try? IETF.RFC.`5234`.Validator.validate(Self.letters, against: Self.word))
+                do { Benchmark.consume(try IETF.RFC.`5234`.Validator.validate(Self.letters, against: Self.word)) } catch {}
             }
         }
 
         @Test
         func `Validator.validate(_:against:in:) keeps its working sets`() {
             Self.record("IETF.RFC.`5234`.Validator.validate(_:against:in:)", expected: 20) {
-                Benchmark.consume(
-                    try? IETF.RFC.`5234`.Validator.validate(Self.shout, against: Self.greeting, in: [Self.word])
-                )
+                do {
+                    Benchmark.consume(try IETF.RFC.`5234`.Validator.validate(Self.shout, against: Self.greeting, in: [Self.word]))
+                } catch {}
             }
         }
     }
