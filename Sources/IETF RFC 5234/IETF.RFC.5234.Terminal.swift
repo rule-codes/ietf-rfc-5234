@@ -39,8 +39,7 @@ extension IETF.RFC.`5234`.Terminal {
                 return bytes.elementsEqual(expected)
             }
             return zip(bytes, expected).allSatisfy { byte, expected in
-                ASCII.Case.Conversion.convert(ASCII.Code(byte), to: .lower)
-                    == ASCII.Case.Conversion.convert(ASCII.Code(expected), to: .lower)
+                Self.lowercased(byte) == Self.lowercased(expected)
             }
 
         case .byteValue(let value):
@@ -50,5 +49,9 @@ extension IETF.RFC.`5234`.Terminal {
             guard bytes.count == 1, let byte = bytes.first else { return false }
             return byte >= lower && byte <= upper
         }
+    }
+
+    private static func lowercased(_ byte: UInt8) -> UInt8 {
+        ASCII.Classification.isUppercase(byte) ? byte &+ ASCII.Case.Conversion.offset : byte
     }
 }
