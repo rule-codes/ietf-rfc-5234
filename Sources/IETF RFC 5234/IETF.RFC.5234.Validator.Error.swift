@@ -35,3 +35,5 @@ extension IETF.RFC.`5234`.Validator.Error: CustomStringConvertible {
         return text
     }
 }
+
+extension IETF.RFC.`5234`.Validator.Error: Swift.Hashable {}

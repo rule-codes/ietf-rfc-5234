@@ -27,7 +27,7 @@ extension IETF.RFC.`5234`.Terminal {
     }
 
     public func matches(_ bytes: [UInt8]) -> Bool {
-        matches(bytes[...])
+        matches(ArraySlice(bytes))
     }
 
     func matches(_ bytes: ArraySlice<UInt8>) -> Bool {
