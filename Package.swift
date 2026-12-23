@@ -31,7 +31,7 @@ let package = Package(
             url: "https://github.com/rule-codes/ascii",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/incits-4-1986", branch: "main"),
+        .package(url: "https://github.com/rule-codes/incits-4", branch: "main"),
     ],
     targets: [
         .target(
@@ -43,7 +43,7 @@ let package = Package(
                     package: "standard-library-extensions"
                 ),
                 .product(name: "ASCII", package: "ascii"),
-                .product(name: "INCITS 4 1986", package: "incits-4-1986"),
+                .product(name: "INCITS 4", package: "incits-4"),
             ]
         ),
         .testTarget(
