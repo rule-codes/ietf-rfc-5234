@@ -1,6 +1,6 @@
 extension IETF.RFC.`5234` {
 
-    @frozen public struct Rule: Hashable, Sendable, Codable {
+    @frozen public struct Rule: Hashable, Sendable {
 
         public let name: String
 

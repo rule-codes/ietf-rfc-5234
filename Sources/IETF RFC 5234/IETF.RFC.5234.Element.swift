@@ -1,6 +1,6 @@
 extension IETF.RFC.`5234` {
 
-    @frozen public indirect enum Element: Hashable, Sendable, Codable {
+    @frozen public indirect enum Element: Hashable, Sendable {
 
         case terminal(Terminal)
 
