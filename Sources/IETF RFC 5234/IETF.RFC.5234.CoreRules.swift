@@ -2,7 +2,7 @@ import ASCII
 
 extension IETF.RFC.`5234` {
 
-    @frozen public enum CoreRules {}
+    public enum CoreRules {}
 }
 
 extension IETF.RFC.`5234`.CoreRules {
