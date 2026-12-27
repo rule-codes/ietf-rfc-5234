@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/IETF RFC 5234/IETF.RFC.5234.Validator.swift ends precondition",
+    "digest": "02e8de711d7560d6-bd4abbebfadc8b1e",
+    "claim": "safe",
+    "reason": "The offset is never negative. ends(of:from:) is not public: Validator.validate hands over the literal 0, and every other call hands over an offset it was given or a member of a set that ends(of:from:) returned. The only case that makes a new offset is .terminal, whose text.endIndex is the end of a slice of bytes, so it lies in 0...bytes.count. Making this a slice in place of a number would put a slice into every set of offsets.",
+    "writer": 9835
+  },
+  {
+    "place": "Sources/IETF RFC 5234/IETF.RFC.5234.Validator.swift IETF.RFC.`5234`.Validator.Matcher.ends call",
+    "digest": "721509f1f00d609e",
+    "claim": "unnoticeable",
+    "reason": "The deletion changes only the speed. The line stands behind count >= min, so an offset in found was reached before with at least min repetitions and at most the present count. Whatever follows from it within max followed from it then, and is in found or will be. Without the line the loop walks those offsets again and still ends: the offsets only grow up to bytes.count, or next equals frontier.",
+    "writer": 9835
+  }
+]

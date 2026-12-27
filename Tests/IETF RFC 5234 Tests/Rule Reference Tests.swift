@@ -86,6 +86,23 @@ extension `Rule Reference Tests` {
         }
 
         @Test
+        func `left recursion in a rule of the grammar is reported`() {
+            let list = IETF.RFC.`5234`.Rule(
+                name: "list",
+                element: .alternation([.ruleReference("item"), .terminal(.byte(0x61))])
+            )
+            let item = IETF.RFC.`5234`.Rule(
+                name: "item",
+                element: .sequence([.ruleReference("list"), .terminal(.byte(0x61))])
+            )
+            let start = IETF.RFC.`5234`.Rule(name: "start", element: .ruleReference("list"))
+
+            #expect(throws: IETF.RFC.`5234`.Validator.Error.unsupportedFeature("Left recursion in rule 'list'")) {
+                try IETF.RFC.`5234`.Validator.validate([0x61, 0x61], against: start, in: [list, item])
+            }
+        }
+
+        @Test
         func `an undefined rule is reported`() {
             let rule = IETF.RFC.`5234`.Rule(
                 name: "test",

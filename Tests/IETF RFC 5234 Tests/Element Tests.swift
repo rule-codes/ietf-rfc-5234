@@ -277,6 +277,18 @@ extension `IETF.RFC.5234.Element Tests`.Test {
                 try IETF.RFC.`5234`.Validator.validate([0x41, 0x41, 0x41, 0x41], against: rule)
             }
         }
+
+        @Test(arguments: 0...3)
+        func `Repetition whose maximum is below its minimum matches nothing`(count: Int) {
+            let rule = IETF.RFC.`5234`.Rule(
+                name: "test",
+                element: .repetition(.terminal(.byte(0x41)), min: 2, max: 1)
+            )
+
+            #expect(throws: IETF.RFC.`5234`.Validator.Error.doesNotMatch("test")) {
+                try IETF.RFC.`5234`.Validator.validate(Array(repeating: 0x41, count: count), against: rule)
+            }
+        }
     }
 }
 

@@ -26,7 +26,7 @@ extension IETF.RFC.`5234`.Validator {
         var matcher = Matcher(
             bytes: bytes,
             rules: rules,
-            expanding: [Expansion(name: rule.name.lowercased(), offset: 0)]
+            memo: [Expansion(name: rule.name.lowercased(), offset: 0): nil]
         )
         let ends = try matcher.ends(of: rule.element, from: 0)
         guard let consumed = ends.max() else {
@@ -43,9 +43,9 @@ extension IETF.RFC.`5234`.Validator {
 }
 
 extension IETF.RFC.`5234`.Validator {
-    fileprivate static let core: [String: IETF.RFC.`5234`.Rule] = Dictionary(
-        uniqueKeysWithValues: IETF.RFC.`5234`.CoreRules.all.values.map { ($0.name.lowercased(), $0) }
-    )
+    fileprivate static let core: [String: IETF.RFC.`5234`.Rule] = IETF.RFC.`5234`.CoreRules.all.values.reduce(into: [:]) { rules, rule in
+        rules[rule.name.lowercased()] = rule
+    }
 
     fileprivate struct Expansion: Hashable {
         let name: String
@@ -55,8 +55,7 @@ extension IETF.RFC.`5234`.Validator {
     fileprivate struct Matcher {
         let bytes: [UInt8]
         let rules: [String: IETF.RFC.`5234`.Rule]
-        var expanding: Set<Expansion>
-        var memo: [Expansion: Set<Int>] = [:]
+        var memo: [Expansion: Set<Int>?]
     }
 }
 
@@ -67,18 +66,13 @@ extension IETF.RFC.`5234`.Validator.Matcher {
     ) throws(IETF.RFC.`5234`.Validator.Error) -> Set<Int> {
         switch element {
         case .terminal(let terminal):
-            let length: Int
-            switch terminal.matcher {
-            case .string(let string, _):
-                length = string.utf8.count
-
-            case .byteValue, .byteRange:
-                length = 1
-            }
-            guard offset + length <= bytes.count,
-                terminal.matches(bytes[offset..<(offset + length)])
-            else { return [] }
-            return [offset + length]
+            let rest = bytes.dropFirst(offset)
+            let text =
+                switch terminal.matcher {
+                case .string(let string, _): rest.prefix(string.utf8.count)
+                case .byteValue, .byteRange: rest.prefix(1)
+                }
+            return terminal.matches(text) ? [text.endIndex] : []
 
         case .sequence(let elements):
             var positions: Set<Int> = [offset]
@@ -119,7 +113,7 @@ extension IETF.RFC.`5234`.Validator.Matcher {
                     break
                 }
                 if count >= min {
-                    if max == nil { next.subtract(found) }
+                    next.subtract(found)
                     found.formUnion(next)
                 }
                 frontier = next
@@ -127,15 +121,18 @@ extension IETF.RFC.`5234`.Validator.Matcher {
             return found
 
         case .ruleReference(let name):
-            guard let referenced = rules[name.lowercased()] ?? IETF.RFC.`5234`.Validator.core[name.lowercased()] else {
+            let key = name.lowercased()
+            guard let referenced = rules[key] ?? IETF.RFC.`5234`.Validator.core[key] else {
                 throw .unsupportedFeature("Undefined rule '\(name)'")
             }
-            let expansion = IETF.RFC.`5234`.Validator.Expansion(name: referenced.name.lowercased(), offset: offset)
-            if let cached = memo[expansion] { return cached }
-            guard expanding.insert(expansion).inserted else {
-                throw .unsupportedFeature("Left recursion in rule '\(referenced.name)'")
+            let expansion = IETF.RFC.`5234`.Validator.Expansion(name: key, offset: offset)
+            if let known = memo[expansion] {
+                guard let positions = known else {
+                    throw .unsupportedFeature("Left recursion in rule '\(referenced.name)'")
+                }
+                return positions
             }
-            defer { expanding.remove(expansion) }
+            memo.updateValue(nil, forKey: expansion)
             let positions = try ends(of: referenced.element, from: offset)
             memo[expansion] = positions
             return positions
