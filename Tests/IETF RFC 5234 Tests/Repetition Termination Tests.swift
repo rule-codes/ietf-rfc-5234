@@ -1,3 +1,4 @@
+import Byte
 import IETF_RFC_5234
 import Testing
 
@@ -10,11 +11,11 @@ extension `Repetition Termination Tests` {
         func `an unbounded repetition of an optional stops at a byte it cannot match`() {
             let rule = IETF.RFC.`5234`.Rule(
                 name: "test",
-                element: .repetition(.optional(.terminal(.byte(0x61))), min: 0, max: nil)
+                element: .repetition(.optional(.terminal(.byte(Byte(bitPattern: 0x61)))), min: 0, max: nil)
             )
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate([0x62], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x62]), against: rule)
             }
         }
 
@@ -23,13 +24,13 @@ extension `Repetition Termination Tests` {
             let rule = IETF.RFC.`5234`.Rule(
                 name: "test",
                 element: .sequence([
-                    .repetition(.repetition(.terminal(.byte(0x61)), min: 0, max: nil), min: 0, max: nil),
-                    .terminal(.byte(0x62)),
+                    .repetition(.repetition(.terminal(.byte(Byte(bitPattern: 0x61))), min: 0, max: nil), min: 0, max: nil),
+                    .terminal(.byte(Byte(bitPattern: 0x62))),
                 ])
             )
 
             #expect(throws: Never.self) {
-                try IETF.RFC.`5234`.Validator.validate([0x61, 0x61, 0x62], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x61, 0x62]), against: rule)
             }
         }
 
@@ -38,22 +39,22 @@ extension `Repetition Termination Tests` {
             let rule = IETF.RFC.`5234`.Rule(
                 name: "test",
                 element: .sequence([
-                    .repetition(.optional(.terminal(.byte(0x61))), min: 3, max: nil),
-                    .terminal(.byte(0x62)),
+                    .repetition(.optional(.terminal(.byte(Byte(bitPattern: 0x61)))), min: 3, max: nil),
+                    .terminal(.byte(Byte(bitPattern: 0x62))),
                 ])
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x62], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x62]), against: rule)
         }
 
         @Test
         func `an unbounded repetition of an optional consumes every match`() throws {
             let rule = IETF.RFC.`5234`.Rule(
                 name: "test",
-                element: .repetition(.optional(.terminal(.byte(0x61))), min: 0, max: nil)
+                element: .repetition(.optional(.terminal(.byte(Byte(bitPattern: 0x61)))), min: 0, max: nil)
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x61, 0x61, 0x61], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x61, 0x61]), against: rule)
         }
     }
 }

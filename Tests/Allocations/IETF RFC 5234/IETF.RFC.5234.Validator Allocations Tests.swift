@@ -1,3 +1,4 @@
+import Byte
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import IETF_RFC_5234
@@ -11,12 +12,12 @@
 
         static let greeting = IETF.RFC.`5234`.Rule(
             name: "greeting",
-            element: .sequence([.ruleReference("word"), .terminal(.byte(0x21))])
+            element: .sequence([.ruleReference("word"), .terminal(.byte(Byte(bitPattern: 0x21)))])
         )
 
-        static let letters: [UInt8] = Array("abc".utf8)
+        static let letters = [Byte](utf8: "abc")
 
-        static let shout: [UInt8] = Array("hi!".utf8)
+        static let shout = [Byte](utf8: "hi!")
 
         @Test
         func `Validator.validate(_:against:) keeps its working sets`() {

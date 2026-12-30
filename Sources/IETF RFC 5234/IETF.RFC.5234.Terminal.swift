@@ -1,4 +1,5 @@
 import ASCII
+public import Byte
 
 extension IETF.RFC.`5234` {
 
@@ -18,22 +19,22 @@ extension IETF.RFC.`5234`.Terminal {
         Self(matcher: .string(string, caseSensitive: true))
     }
 
-    public static func byte(_ byte: UInt8) -> Self {
+    public static func byte(_ byte: Byte) -> Self {
         Self(matcher: .byteValue(byte))
     }
 
-    public static func byteRange(_ lower: UInt8, _ upper: UInt8) -> Self {
+    public static func byteRange(_ lower: Byte, _ upper: Byte) -> Self {
         Self(matcher: .byteRange(lower, upper))
     }
 
-    public func matches(_ bytes: [UInt8]) -> Bool {
+    public func matches(_ bytes: [Byte]) -> Bool {
         matches(ArraySlice(bytes))
     }
 
-    func matches(_ bytes: ArraySlice<UInt8>) -> Bool {
+    func matches(_ bytes: ArraySlice<Byte>) -> Bool {
         switch matcher {
         case .string(let string, let caseSensitive):
-            let expected = string.utf8
+            let expected = string.utf8.lazy.map(Byte.init(bitPattern:))
             guard bytes.count == expected.count else { return false }
             guard !caseSensitive else {
                 return bytes.elementsEqual(expected)
@@ -47,11 +48,11 @@ extension IETF.RFC.`5234`.Terminal {
 
         case .byteRange(let lower, let upper):
             guard bytes.count == 1, let byte = bytes.first else { return false }
-            return byte >= lower && byte <= upper
+            return byte.bitPattern >= lower.bitPattern && byte.bitPattern <= upper.bitPattern
         }
     }
 
-    private static func lowercased(_ byte: UInt8) -> UInt8 {
-        ASCII.Classification.isUppercase(byte) ? byte &+ ASCII.Case.Conversion.offset : byte
+    private static func lowercased(_ byte: Byte) -> Byte {
+        ASCII.Classification.isUppercase(byte) ? ASCII.Case.Conversion.convert(ASCII.Code(unchecked: byte), to: .lower).byte : byte
     }
 }

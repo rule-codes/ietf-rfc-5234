@@ -1,3 +1,4 @@
+import Byte
 import IETF_RFC_5234
 import Testing
 
@@ -15,19 +16,19 @@ extension `IETF.RFC.5234 Tests` {
                     element: .terminal(.string("abc"))
                 )
 
-                try IETF.RFC.`5234`.Validator.validate([0x61, 0x62, 0x63], against: rule)
-                try IETF.RFC.`5234`.Validator.validate([0x41, 0x42, 0x43], against: rule)
-                try IETF.RFC.`5234`.Validator.validate([0x41, 0x62, 0x43], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x62, 0x63]), against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41, 0x42, 0x43]), against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41, 0x62, 0x43]), against: rule)
             }
 
             @Test
             func `Byte value matching`() throws {
                 let rule = IETF.RFC.`5234`.Rule(
                     name: "test",
-                    element: .terminal(.byte(0x41))
+                    element: .terminal(.byte(Byte(bitPattern: 0x41)))
                 )
 
-                try IETF.RFC.`5234`.Validator.validate([0x41], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41]), against: rule)
             }
         }
 
@@ -37,12 +38,12 @@ extension `IETF.RFC.5234 Tests` {
             func `Byte range matching`() throws {
                 let rule = IETF.RFC.`5234`.Rule(
                     name: "test",
-                    element: .terminal(.byteRange(0x41, 0x5A))
+                    element: .terminal(.byteRange(Byte(bitPattern: 0x41), Byte(bitPattern: 0x5A)))
                 )
 
-                try IETF.RFC.`5234`.Validator.validate([0x41], against: rule)
-                try IETF.RFC.`5234`.Validator.validate([0x5A], against: rule)
-                try IETF.RFC.`5234`.Validator.validate([0x4D], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41]), against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x5A]), against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x4D]), against: rule)
             }
         }
 

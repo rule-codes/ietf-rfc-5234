@@ -1,3 +1,4 @@
+import Byte
 import IETF_RFC_5234
 import Testing
 
@@ -13,7 +14,7 @@ extension `Rule Reference Tests` {
                 element: .repetition(.ruleReference("DIGIT"), min: 1, max: nil)
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x31, 0x32, 0x33], against: number)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x31, 0x32, 0x33]), against: number)
         }
 
         @Test
@@ -24,10 +25,10 @@ extension `Rule Reference Tests` {
             )
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.incompleteMatch("number", consumed: 2, total: 3)) {
-                try IETF.RFC.`5234`.Validator.validate([0x31, 0x32, 0x61], against: number)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x31, 0x32, 0x61]), against: number)
             }
             #expect(throws: IETF.RFC.`5234`.Validator.Error.doesNotMatch("number")) {
-                try IETF.RFC.`5234`.Validator.validate([0x61], against: number)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61]), against: number)
             }
         }
 
@@ -45,9 +46,9 @@ extension `Rule Reference Tests` {
                 ])
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x61, 0x31, 0x42], against: identifier)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x31, 0x42]), against: identifier)
             #expect(throws: IETF.RFC.`5234`.Validator.Error.doesNotMatch("identifier")) {
-                try IETF.RFC.`5234`.Validator.validate([0x31, 0x61], against: identifier)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x31, 0x61]), against: identifier)
             }
         }
 
@@ -57,16 +58,16 @@ extension `Rule Reference Tests` {
                 name: "nested",
                 element: .alternation([
                     .sequence([
-                        .terminal(.byte(0x28)),
+                        .terminal(.byte(Byte(bitPattern: 0x28))),
                         .optional(.ruleReference("NESTED")),
-                        .terminal(.byte(0x29)),
+                        .terminal(.byte(Byte(bitPattern: 0x29))),
                     ])
                 ])
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x28, 0x28, 0x29, 0x29], against: nested)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x28, 0x28, 0x29, 0x29]), against: nested)
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate([0x28, 0x28, 0x29], against: nested)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x28, 0x28, 0x29]), against: nested)
             }
         }
 
@@ -75,13 +76,13 @@ extension `Rule Reference Tests` {
             let list = IETF.RFC.`5234`.Rule(
                 name: "list",
                 element: .alternation([
-                    .sequence([.optional(.terminal(.byte(0x20))), .ruleReference("list"), .terminal(.byte(0x61))]),
-                    .terminal(.byte(0x61)),
+                    .sequence([.optional(.terminal(.byte(Byte(bitPattern: 0x20)))), .ruleReference("list"), .terminal(.byte(Byte(bitPattern: 0x61)))]),
+                    .terminal(.byte(Byte(bitPattern: 0x61))),
                 ])
             )
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.unsupportedFeature("Left recursion in rule 'list'")) {
-                try IETF.RFC.`5234`.Validator.validate([0x61, 0x61], against: list)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x61]), against: list)
             }
         }
 
@@ -89,16 +90,16 @@ extension `Rule Reference Tests` {
         func `left recursion in a rule of the grammar is reported`() {
             let list = IETF.RFC.`5234`.Rule(
                 name: "list",
-                element: .alternation([.ruleReference("item"), .terminal(.byte(0x61))])
+                element: .alternation([.ruleReference("item"), .terminal(.byte(Byte(bitPattern: 0x61)))])
             )
             let item = IETF.RFC.`5234`.Rule(
                 name: "item",
-                element: .sequence([.ruleReference("list"), .terminal(.byte(0x61))])
+                element: .sequence([.ruleReference("list"), .terminal(.byte(Byte(bitPattern: 0x61)))])
             )
             let start = IETF.RFC.`5234`.Rule(name: "start", element: .ruleReference("list"))
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.unsupportedFeature("Left recursion in rule 'list'")) {
-                try IETF.RFC.`5234`.Validator.validate([0x61, 0x61], against: start, in: [list, item])
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x61]), against: start, in: [list, item])
             }
         }
 
@@ -110,7 +111,7 @@ extension `Rule Reference Tests` {
             )
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.unsupportedFeature("Undefined rule 'undefined-rule'")) {
-                try IETF.RFC.`5234`.Validator.validate([0x61], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61]), against: rule)
             }
         }
     }

@@ -1,3 +1,5 @@
+public import Byte
+
 extension IETF.RFC.`5234` {
 
     public enum Validator {}
@@ -6,14 +8,14 @@ extension IETF.RFC.`5234` {
 extension IETF.RFC.`5234`.Validator {
 
     public static func validate(
-        _ bytes: [UInt8],
+        _ bytes: [Byte],
         against rule: IETF.RFC.`5234`.Rule
     ) throws(Error) {
         try validate(bytes, against: rule, in: [])
     }
 
     public static func validate(
-        _ bytes: [UInt8],
+        _ bytes: [Byte],
         against rule: IETF.RFC.`5234`.Rule,
         in grammar: [IETF.RFC.`5234`.Rule]
     ) throws(Error) {
@@ -53,7 +55,7 @@ extension IETF.RFC.`5234`.Validator {
     }
 
     fileprivate struct Matcher {
-        let bytes: [UInt8]
+        let bytes: [Byte]
         let rules: [String: IETF.RFC.`5234`.Rule]
         var memo: [Expansion: Set<Int>?]
     }

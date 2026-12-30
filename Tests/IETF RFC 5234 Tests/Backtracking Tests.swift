@@ -1,3 +1,4 @@
+import Byte
 import IETF_RFC_5234
 import Testing
 
@@ -16,10 +17,10 @@ extension `Backtracking Tests` {
                 ])
             )
 
-            try IETF.RFC.`5234`.Validator.validate(Array("123".utf8), against: rule)
-            try IETF.RFC.`5234`.Validator.validate(Array("12".utf8), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "123"), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "12"), against: rule)
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate(Array("1".utf8), against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "1"), against: rule)
             }
         }
 
@@ -33,8 +34,8 @@ extension `Backtracking Tests` {
                 ])
             )
 
-            try IETF.RFC.`5234`.Validator.validate(Array("abc".utf8), against: rule)
-            try IETF.RFC.`5234`.Validator.validate(Array("ac".utf8), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "abc"), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "ac"), against: rule)
         }
 
         @Test
@@ -47,13 +48,13 @@ extension `Backtracking Tests` {
                 ])
             )
 
-            try IETF.RFC.`5234`.Validator.validate(Array("aaa".utf8), against: rule)
-            try IETF.RFC.`5234`.Validator.validate(Array("aaaa".utf8), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "aaa"), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "aaaa"), against: rule)
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate(Array("aa".utf8), against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "aa"), against: rule)
             }
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate(Array("aaaaa".utf8), against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "aaaaa"), against: rule)
             }
         }
 
@@ -67,8 +68,8 @@ extension `Backtracking Tests` {
                 ])
             )
 
-            try IETF.RFC.`5234`.Validator.validate(Array("a".utf8), against: rule)
-            try IETF.RFC.`5234`.Validator.validate(Array("aa".utf8), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "a"), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "aa"), against: rule)
         }
 
         @Test(.timeLimit(.minutes(1)))
@@ -78,7 +79,7 @@ extension `Backtracking Tests` {
                 min: 0,
                 max: nil
             )
-            let input = Array(repeating: UInt8(0x61), count: 30) + [0x62]
+            let input = [Byte](repeating: ASCII.Code.a.byte, count: 30) + [Byte](bitPatterns: [0x62])
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
                 try IETF.RFC.`5234`.Validator.validate(input, against: IETF.RFC.`5234`.Rule(name: "test", element: nested))

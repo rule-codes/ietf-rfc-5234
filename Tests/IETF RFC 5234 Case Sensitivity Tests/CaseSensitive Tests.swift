@@ -1,3 +1,4 @@
+import Byte
 @_spi(RFC_7405) import IETF_RFC_5234
 import IETF_RFC_5234_Case_Sensitivity
 import Testing
@@ -20,7 +21,7 @@ extension `IETF.RFC.7405 Tests`.Test {
                 element: .terminal(.caseSensitiveString("aBc"))
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x61, 0x42, 0x63], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x42, 0x63]), against: rule)
         }
 
         @Test
@@ -31,13 +32,13 @@ extension `IETF.RFC.7405 Tests`.Test {
             )
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate([0x61, 0x62, 0x63], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x62, 0x63]), against: rule)
             }
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate([0x41, 0x42, 0x43], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41, 0x42, 0x43]), against: rule)
             }
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate([0x41, 0x42, 0x63], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41, 0x42, 0x63]), against: rule)
             }
         }
 
@@ -48,11 +49,11 @@ extension `IETF.RFC.7405 Tests`.Test {
                 element: .terminal(.caseSensitiveString("HTTP"))
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x48, 0x54, 0x54, 0x50], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x48, 0x54, 0x54, 0x50]), against: rule)
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
 
-                try IETF.RFC.`5234`.Validator.validate([0x68, 0x74, 0x74, 0x70], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x68, 0x74, 0x74, 0x70]), against: rule)
             }
         }
 
@@ -63,11 +64,11 @@ extension `IETF.RFC.7405 Tests`.Test {
                 element: .terminal(.caseSensitiveString("http"))
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x68, 0x74, 0x74, 0x70], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x68, 0x74, 0x74, 0x70]), against: rule)
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
 
-                try IETF.RFC.`5234`.Validator.validate([0x48, 0x54, 0x54, 0x50], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x48, 0x54, 0x54, 0x50]), against: rule)
             }
         }
     }
@@ -81,10 +82,10 @@ extension `IETF.RFC.7405 Tests`.Test {
                 element: .terminal(.caseInsensitiveString("abc"))
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x61, 0x62, 0x63], against: rule)
-            try IETF.RFC.`5234`.Validator.validate([0x41, 0x42, 0x43], against: rule)
-            try IETF.RFC.`5234`.Validator.validate([0x41, 0x62, 0x43], against: rule)
-            try IETF.RFC.`5234`.Validator.validate([0x61, 0x42, 0x63], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x62, 0x63]), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41, 0x42, 0x43]), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41, 0x62, 0x43]), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x42, 0x63]), against: rule)
         }
 
         @Test
@@ -95,9 +96,9 @@ extension `IETF.RFC.7405 Tests`.Test {
                 element: .terminal(.string("abc"))
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x61, 0x62, 0x63], against: rule)
-            try IETF.RFC.`5234`.Validator.validate([0x41, 0x42, 0x43], against: rule)
-            try IETF.RFC.`5234`.Validator.validate([0x41, 0x62, 0x43], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x61, 0x62, 0x63]), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41, 0x42, 0x43]), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41, 0x62, 0x43]), against: rule)
         }
 
         @Test
@@ -112,10 +113,10 @@ extension `IETF.RFC.7405 Tests`.Test {
                 element: .terminal(.string("test"))
             )
 
-            let testCases: [[UInt8]] = [
-                [0x74, 0x65, 0x73, 0x74],
-                [0x54, 0x45, 0x53, 0x54],
-                [0x54, 0x65, 0x73, 0x74],
+            let testCases: [[Byte]] = [
+                [Byte](bitPatterns: [0x74, 0x65, 0x73, 0x74]),
+                [Byte](bitPatterns: [0x54, 0x45, 0x53, 0x54]),
+                [Byte](bitPatterns: [0x54, 0x65, 0x73, 0x74]),
             ]
 
             for testCase in testCases {
@@ -134,24 +135,24 @@ extension `IETF.RFC.7405 Tests`.Test {
                 name: "test",
                 element: .sequence([
                     .terminal(.caseSensitiveString("GET")),
-                    .terminal(.byte(0x20)),
+                    .terminal(.byte(Byte(bitPattern: 0x20))),
                     .terminal(.caseInsensitiveString("http")),
                 ])
             )
 
             try IETF.RFC.`5234`.Validator.validate(
-                [0x47, 0x45, 0x54, 0x20, 0x68, 0x74, 0x74, 0x70],
+                [Byte](bitPatterns: [0x47, 0x45, 0x54, 0x20, 0x68, 0x74, 0x74, 0x70]),
                 against: rule
             )
 
             try IETF.RFC.`5234`.Validator.validate(
-                [0x47, 0x45, 0x54, 0x20, 0x48, 0x54, 0x54, 0x50],
+                [Byte](bitPatterns: [0x47, 0x45, 0x54, 0x20, 0x48, 0x54, 0x54, 0x50]),
                 against: rule
             )
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
                 try IETF.RFC.`5234`.Validator.validate(
-                    [0x67, 0x65, 0x74, 0x20, 0x48, 0x54, 0x54, 0x50],
+                    [Byte](bitPatterns: [0x67, 0x65, 0x74, 0x20, 0x48, 0x54, 0x54, 0x50]),
                     against: rule
                 )
             }
@@ -168,14 +169,14 @@ extension `IETF.RFC.7405 Tests`.Test {
                 ])
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x50, 0x4F, 0x53, 0x54], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x50, 0x4F, 0x53, 0x54]), against: rule)
 
-            try IETF.RFC.`5234`.Validator.validate([0x67, 0x65, 0x74], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x67, 0x65, 0x74]), against: rule)
 
-            try IETF.RFC.`5234`.Validator.validate([0x47, 0x45, 0x54], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x47, 0x45, 0x54]), against: rule)
 
             #expect(throws: IETF.RFC.`5234`.Validator.Error.self) {
-                try IETF.RFC.`5234`.Validator.validate([0x70, 0x6F, 0x73, 0x74], against: rule)
+                try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x70, 0x6F, 0x73, 0x74]), against: rule)
             }
         }
     }
@@ -185,9 +186,9 @@ extension `IETF.RFC.7405 Tests`.Test {
         @Test
         func `RFC 5234 rules still work`() throws {
 
-            try IETF.RFC.`5234`.Validator.validate([0x35], against: IETF.RFC.`5234`.CoreRules.digit)
-            try IETF.RFC.`5234`.Validator.validate([0x41], against: IETF.RFC.`5234`.CoreRules.alpha)
-            try IETF.RFC.`5234`.Validator.validate([0x46], against: IETF.RFC.`5234`.CoreRules.hexdig)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x35]), against: IETF.RFC.`5234`.CoreRules.digit)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x41]), against: IETF.RFC.`5234`.CoreRules.alpha)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x46]), against: IETF.RFC.`5234`.CoreRules.hexdig)
         }
 
         @Test
@@ -198,9 +199,9 @@ extension `IETF.RFC.7405 Tests`.Test {
                 element: .terminal(.string("HTTP"))
             )
 
-            try IETF.RFC.`5234`.Validator.validate([0x48, 0x54, 0x54, 0x50], against: rule)
-            try IETF.RFC.`5234`.Validator.validate([0x68, 0x74, 0x74, 0x70], against: rule)
-            try IETF.RFC.`5234`.Validator.validate([0x48, 0x74, 0x74, 0x70], against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x48, 0x54, 0x54, 0x50]), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x68, 0x74, 0x74, 0x70]), against: rule)
+            try IETF.RFC.`5234`.Validator.validate([Byte](bitPatterns: [0x48, 0x74, 0x74, 0x70]), against: rule)
         }
     }
 }
