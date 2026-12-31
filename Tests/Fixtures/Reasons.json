@@ -1,10 +1,10 @@
 [
   {
     "place": "Sources/IETF RFC 5234/IETF.RFC.5234.Validator.swift ends precondition",
-    "digest": "02e8de711d7560d6-bd4abbebfadc8b1e",
+    "digest": "b761d102e8536ce5-b9ab64f57351eb4e",
     "claim": "safe",
     "reason": "The offset is never negative. ends(of:from:) is not public: Validator.validate hands over the literal 0, and every other call hands over an offset it was given or a member of a set that ends(of:from:) returned. The only case that makes a new offset is .terminal, whose text.endIndex is the end of a slice of bytes, so it lies in 0...bytes.count. Making this a slice in place of a number would put a slice into every set of offsets.",
-    "writer": 9835
+    "writer": 11711
   },
   {
     "place": "Sources/IETF RFC 5234/IETF.RFC.5234.Validator.swift IETF.RFC.`5234`.Validator.Matcher.ends call",
