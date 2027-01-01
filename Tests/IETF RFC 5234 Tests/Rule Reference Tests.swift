@@ -1,5 +1,6 @@
 import Byte
 import IETF_RFC_5234
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Rule Reference Tests` {}
@@ -71,7 +72,7 @@ extension `Rule Reference Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `left recursion is reported instead of recursing forever`() {
             let list = IETF.RFC.`5234`.Rule(
                 name: "list",

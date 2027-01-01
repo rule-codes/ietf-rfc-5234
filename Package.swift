@@ -51,6 +51,7 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 5234"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(

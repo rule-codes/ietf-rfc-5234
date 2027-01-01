@@ -1,5 +1,6 @@
 import Byte
 import IETF_RFC_5234
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Grammar Tests` {}
@@ -36,7 +37,7 @@ extension `Grammar Tests` {
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `indirect left recursion through the grammar is reported`() {
             let a = IETF.RFC.`5234`.Rule(name: "a", element: .alternation([.sequence([.ruleReference("b"), .terminal(.byte(Byte(bitPattern: 0x61)))]), .terminal(.byte(Byte(bitPattern: 0x61)))]))
             let b = IETF.RFC.`5234`.Rule(name: "b", element: .ruleReference("a"))

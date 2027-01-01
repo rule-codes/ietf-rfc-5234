@@ -1,5 +1,6 @@
 import Byte
 import IETF_RFC_5234
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Backtracking Tests` {}
@@ -72,7 +73,7 @@ extension `Backtracking Tests` {
             try IETF.RFC.`5234`.Validator.validate([Byte](utf8: "aa"), against: rule)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `nested unbounded repetitions finish quickly`() throws {
             let nested = IETF.RFC.`5234`.Element.repetition(
                 .repetition(.terminal(.string("a")), min: 0, max: nil),
